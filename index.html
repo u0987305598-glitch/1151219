@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Niyaru' 部落勇士：南勢阿美語五關單字探索大冒險</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f9d5ea;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --on-secondary-container: #2e1a28;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f2fc;
+      --tertiary-ink: #005b82;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Illustration palette (all colors tokenized in :root) */
+      --illus-sky: #bfe8fb;
+      --illus-sky-top: #8ad3f5;
+      --illus-sun: #ffd13b;
+      --illus-sun-ray: #f59e0b;
+      --illus-cloud: #ffffff;
+      --illus-mountain: #5ea86b;
+      --illus-mountain-dark: #3f7e4d;
+      --illus-river: #38bdf8;
+      --illus-river-foam: #e0f2fe;
+      --illus-grass: #7bc950;
+      --illus-field: #a3d96c;
+      --illus-field-soil: #d4a373;
+      --illus-flower-pink: #ec4899;
+      --illus-flower-yellow: #facc15;
+      --illus-wood: #8b5a2b;
+      --illus-wood-light: #c68b59;
+      --illus-skin: #f5cfa8;
+      --illus-hair: #3b2820;
+      --illus-hair-silver: #cbd5e1;
+      --illus-cloth-red: #dc2626;
+      --illus-cloth-blue: #2563eb;
+      --illus-cloth-white: #f8fafc;
+      --illus-bread: #d97706;
+      --illus-bread-inner: #fde68a;
+      --illus-milk: #f1f5f9;
+      --illus-milk-band: #0284c7;
+      --illus-gold: #eab308;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Focused Tool + Child-Friendly >=16px) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects & Motion */
+      --backdrop: rgb(46 26 40 / 0.55);
+      --shadow-pink: 0 4px 16px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 10px 28px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.16);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings (WCAG AA >= 3:1) */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sticker Cards */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .sticker-card-lg {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+    }
+    .sticker-card.tint-sky { box-shadow: var(--shadow-sky); }
+    .sticker-card.tint-grape { box-shadow: var(--shadow-grape); }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Pill Buttons (>= 44x44px touch targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-surface {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-surface:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+
+    /* Pill Badges & Tags */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill-tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Stage Map Cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 112px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .stage-tab:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-tab:hover:not(:disabled) { transform: var(--lift); }
+    .stage-tab.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .stage-tab.is-cleared:not(.is-active) {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .stage-tab:disabled {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      box-shadow: none;
+      border-color: var(--outline-variant);
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    /* Option / Picture Cards */
+    .choice-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-sm);
+      min-height: 140px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-card:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .choice-card.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .choice-card.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Word & Numeral Tiles (Stage 2, 3, 5) */
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 48px;
+      min-width: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .word-chip.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .word-chip.is-placed {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+
+    /* Drop / Bin Zones for Stage 2 */
+    .drop-zone {
+      min-height: 190px;
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .drop-zone.is-drag-over,
+    .drop-zone.is-ready-target {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Feedback & Hint Boxes */
+    .feedback-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .feedback-banner.is-success {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 2px solid var(--positive);
+    }
+    .feedback-banner.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border: 2px solid var(--error);
+    }
+    .hint-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 2px solid var(--warning);
+    }
+
+    /* Stage 5 Picture Book Map */
+    .picturebook-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--illus-sky);
+      box-shadow: var(--shadow-sky);
+    }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 48px;
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--surface-container-low);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--body-size);
+      box-shadow: var(--shadow-pink-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+      z-index: 2;
+    }
+    .hotspot-pin:hover { transform: translate(-50%, -50%) scale(1.08); }
+    .hotspot-pin.is-active {
+      background-color: var(--secondary);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .hotspot-pin.is-solved {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Audio wave animation */
+    @keyframes soundPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .is-speaking {
+      animation: soundPulse 500ms var(--ease-in-out) infinite;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .modal-backdrop.is-hidden { display: none; }
+    .modal-panel {
+      width: 100%;
+      max-width: 920px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .modal-panel.is-compact {
+      max-width: 480px;
+    }
+
+    /* Inputs */
+    .pill-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Lexicon Grid */
+    .lexicon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .sticker-card, .sticker-card-lg { padding: var(--space-md); }
+      .modal-panel { padding: var(--space-md); }
+      .hotspot-pin {
+        min-width: 44px;
+        min-height: 44px;
+        padding: var(--space-xs) var(--space-sm);
+        font-size: var(--label-size);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="page-grid">
+    <!-- Top Hero & Toolbar -->
+    <header class="sticker-card-lg flex flex-col gap-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="pill-badge">
+              <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+              國小低／中年級小組探索（3–4人合作）
+            </span>
+            <span class="pill-tag-grape">20 節課 · 800 分鐘單元任務</span>
+          </div>
+          <h1 class="display-title">Niyaru' <em>部落勇士</em>：南勢阿美語五關單字探索大冒險</h1>
+          <p class="text-base m-0" style="color: var(--on-surface-variant);">
+            依據《十二年國教原住民族語文教材 南勢阿美語學習手冊 第 2 階》與《二年級阿美語教學計畫書》設計。和夥伴一起聽聲音、認圖片、拼積木，集滿五枚部落勇士徽章吧！
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2" aria-label="探索工具列">
+          <button type="button" id="btn-open-lexicon" class="btn btn-primary" onclick="openLexiconModal()">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            單字卡圖鑑（45 詞）
+          </button>
+          <button type="button" id="btn-toggle-audio" class="btn btn-surface" aria-pressed="true" onclick="toggleAudioEnabled()">
+            <i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span id="audio-status-label">音效：開啟</span>
+          </button>
+          <button type="button" id="btn-toggle-guide" class="btn btn-surface" aria-expanded="false" aria-controls="coop-guide-panel" onclick="toggleCoopGuide()">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            小組分工指引
+          </button>
+          <button type="button" id="btn-open-reset" class="btn btn-danger-outline" onclick="openResetModal()">
+            <i data-lucide="rotate-ccw" class="w-5 h-5" aria-hidden="true"></i>
+            重置進度
+          </button>
+        </nav>
+      </div>
+
+      <!-- Collapsible Group Learning Guide -->
+      <section id="coop-guide-panel" class="hidden rounded-2xl p-4" style="background-color: var(--surface-container);">
+        <h2 class="text-lg font-bold m-0 mb-2">3–4 人小組合作自學建議（無須填寫個人資料）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base">
+          <div class="p-3 rounded-xl" style="background-color: var(--surface-container-low);">
+            <strong>1. 聽音領航員</strong>：負責點擊「聆聽發音」按鈕，帶領大家一起大聲複誦族語單字。
+          </div>
+          <div class="p-3 rounded-xl" style="background-color: var(--surface-container-low);">
+            <strong>2. 線索討論手</strong>：當關卡遇到困難時，帶領小組討論並決定何時開啟「提示 1」或「提示 2」。
+          </div>
+          <div class="p-3 rounded-xl" style="background-color: var(--surface-container-low);">
+            <strong>3. 圖鑑小百科</strong>：隨時開啟「單字卡圖鑑（45 詞）」幫組員查證拼字與中文釋義。
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress & Badges Shelf -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+        <div class="lg:col-span-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="kicker-label">探險進度總覽</span>
+            <span id="progress-summary-text" class="font-bold text-base" style="color: var(--primary);">已完成 0 / 5 關 · 0 枚徽章</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="五關闖關進度">
+            <div id="progress-bar-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-2">
+          <span class="kicker-label">部落勇士徽章陳列架</span>
+          <div id="badge-shelf" class="flex flex-wrap gap-2" aria-label="徽章收集狀態"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Stage Progressive Unlock Map -->
+    <section aria-label="五大關卡地圖">
+      <div id="stage-map-grid" class="stage-grid"></div>
+    </section>
+
+    <!-- Active Stage Interactive Workspace -->
+    <main id="stage-workspace" class="sticker-card-lg" aria-live="polite"></main>
+
+    <!-- Grounding Source Footer -->
+    <footer class="text-sm px-2 pb-4 flex flex-wrap items-center justify-between gap-2" style="color: var(--on-surface-variant);">
+      <span>教材依據：《十二年國教原住民族語文教材 南勢阿美語學習手冊 第 2 階》、原住民族語初級教材《生活會話篇（上／中／下）》及《政大版二年級阿美語教學計畫書》。</span>
+      <span>本工具不蒐集任何學生姓名或個人資料，僅保存匿名闖關紀錄。</span>
+    </footer>
+  </div>
+
+  <!-- Lexicon Modal (45 Grounded Words) -->
+  <div id="lexicon-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="lexicon-modal-title">
+    <div class="modal-panel flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h2 id="lexicon-modal-title" class="section-heading">南勢阿美語單字卡圖鑑（共 45 詞）</h2>
+          <p class="m-0 text-base" style="color: var(--on-surface-variant);">點擊每張卡片的「聆聽發音」，即可練習教材生詞與音節。</p>
+        </div>
+        <button type="button" id="btn-close-lexicon" class="btn btn-surface" aria-label="關閉單字卡圖鑑" onclick="closeLexiconModal()">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          關閉
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="lexicon-search" class="font-bold text-base">搜尋族語單字、音節或中文釋義</label>
+        <input type="search" id="lexicon-search" class="pill-input" placeholder="例如：vayi、太巴塱、太陽、5…" oninput="renderLexiconGrid()">
+      </div>
+
+      <div id="lexicon-category-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="單字分類篩選"></div>
+
+      <div class="flex items-center justify-between">
+        <span id="lexicon-count" class="kicker-label">顯示 45 筆單字</span>
+      </div>
+
+      <div id="lexicon-grid" class="lexicon-grid"></div>
+    </div>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal (Two-Step Dialog, No window.confirm) -->
+  <div id="reset-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-panel is-compact flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <span class="pill-badge" style="background-color: var(--error-container); color: var(--on-error-container);">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+          二次確認
+        </span>
+      </div>
+      <h2 id="reset-modal-title" class="section-heading">確定要重置所有探險進度嗎？</h2>
+      <p class="m-0 text-base" style="color: var(--on-surface-variant);">
+        重置後，目前已解鎖的關卡與「家園衛士」等五枚部落勇士徽章將會清空，回到第 1 關重新開始。這個動作無法復原喔！
+      </p>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+        <button type="button" id="btn-cancel-reset" class="btn btn-surface" onclick="closeResetModal()">先不要，保留進度</button>
+        <button type="button" id="btn-confirm-reset" class="btn btn-primary" style="background-color: var(--error);" onclick="confirmResetProgress()">確定重置進度</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================================================================
+       1. GROUNDED CURRICULUM DATA (45 Lexicon Words + 5 Stages)
+       ======================================================================== */
+    var STORAGE_KEY = `niyaru_amis_game_progress_v2`;
+
+    var LEXICON_WORDS = [
+      /* Stage 1: Family & Breakfast (9 words) */
+      { id: `vayi`, amis: `vayi`, syllables: `va‧yi`, zh: `阿嬤／祖母`, cat: 1, example: `U vayi nu maku.`, exampleZh: `我的阿嬤。` },
+      { id: `wama`, amis: `wama`, syllables: `wa‧ma`, zh: `爸爸／父親`, cat: 1, example: `U wama nu maku.`, exampleZh: `我的爸爸。` },
+      { id: `wina`, amis: `wina`, syllables: `wi‧na`, zh: `媽媽／母親`, cat: 1, example: `U wina nu maku.`, exampleZh: `我的媽媽。` },
+      { id: `sava`, amis: `sava`, syllables: `sa‧va`, zh: `弟弟／妹妹`, cat: 1, example: `U vavahiyan a sava nu maku.`, exampleZh: `我的妹妹。` },
+      { id: `tamedaw`, amis: `tamedaw`, syllables: `ta‧me‧daw`, zh: `人`, cat: 1, example: `Lalima ku tamedaw nu luma' nu niyam.`, exampleZh: `我們家有五個人。` },
+      { id: `maranam`, amis: `maranam`, syllables: `ma‧ra‧nam`, zh: `吃早餐`, cat: 1, example: `Maranam tu kita.`, exampleZh: `我們吃早餐吧。` },
+      { id: `epang`, amis: `epang`, syllables: `e‧pang`, zh: `麵包`, cat: 1, example: `Maranam kaku tu epang.`, exampleZh: `我早餐吃麵包。` },
+      { id: `guyu`, amis: `guyu`, syllables: `gu‧yu`, zh: `牛奶`, cat: 1, example: `Minanum kaku tu guyu.`, exampleZh: `我喝牛奶。` },
+      { id: `kaka`, amis: `kaka`, syllables: `ka‧ka`, zh: `哥哥／姊姊`, cat: 1, example: `U vavahiyan a kaka.`, exampleZh: `姊姊。` },
+
+      /* Stage 2: Tribes & Geography (9 words) */
+      { id: `niyaru`, amis: `niyaru'`, syllables: `ni‧ya‧ru'`, zh: `部落`, cat: 2, example: `Taluma' i niyaru'.`, exampleZh: `回部落。` },
+      { id: `tavalung`, amis: `Tavalung`, syllables: `Ta‧va‧lung`, zh: `太巴塱部落`, cat: 2, example: `Namaka Tavalung kaku.`, exampleZh: `我來自太巴塱。` },
+      { id: `pokpok`, amis: `Pokpok`, syllables: `Pok‧pok`, zh: `薄薄部落`, cat: 2, example: `Namaka Pokpok kaku.`, exampleZh: `我來自薄薄部落。` },
+      { id: `lutuk`, amis: `lutuk`, syllables: `lu‧tuk`, zh: `山`, cat: 2, example: `U lutuk atu sauwac.`, exampleZh: `山和溪流。` },
+      { id: `sauwac`, amis: `sauwac`, syllables: `sa‧u‧wac`, zh: `溪流`, cat: 2, example: `U lutuk atu sauwac.`, exampleZh: `山和溪流。` },
+      { id: `tarawadaw`, amis: `tarawadaw`, syllables: `ta‧ra‧wa‧daw`, zh: `河川`, cat: 2, example: `Tayra i tarawadaw.`, exampleZh: `到河川去。` },
+      { id: `liyal`, amis: `liyal`, syllables: `li‧yal`, zh: `海／海邊`, cat: 2, example: `I liyal a midanguy.`, exampleZh: `在海邊游泳。` },
+      { id: `cacudadan`, amis: `cacudadan`, syllables: `ca‧cu‧da‧dan`, zh: `學校`, cat: 2, example: `Micudad kaku i cacudadan.`, exampleZh: `我在學校讀書。` },
+      { id: `yuciing`, amis: `yuciing`, syllables: `yu‧ci‧ing`, zh: `幼稚園`, cat: 2, example: `Micudad i yuciing.`, exampleZh: `讀幼稚園。` },
+
+      /* Stage 3: Numerals & Sky (9 words) */
+      { id: `lalima`, amis: `lalima`, syllables: `la‧li‧ma`, zh: `五（個）`, cat: 3, example: `Lalima ku tamedaw.`, exampleZh: `有五個人。` },
+      { id: `enem`, amis: `enem`, syllables: `e‧nem`, zh: `六`, cat: 3, example: `Sakaenem anini.`, exampleZh: `今天是星期六。` },
+      { id: `pitu`, amis: `pitu`, syllables: `pi‧tu`, zh: `七`, cat: 3, example: `Pitu ku cidal.`, exampleZh: `七個太陽（數字七）。` },
+      { id: `valu`, amis: `valu`, syllables: `va‧lu`, zh: `八`, cat: 3, example: `Valu ku tuki.`, exampleZh: `八點鐘。` },
+      { id: `siwa`, amis: `siwa`, syllables: `si‧wa`, zh: `九`, cat: 3, example: `Siwa ku mihecaan.`, exampleZh: `九歲。` },
+      { id: `muketep`, amis: `muketep`, syllables: `mu‧ke‧tep`, zh: `十`, cat: 3, example: `Muketeptu ku mihecaan nu maku.`, exampleZh: `我十歲了。` },
+      { id: `masadaktu`, amis: `masadaktu`, syllables: `ma‧sa‧dak‧tu`, zh: `出來了`, cat: 3, example: `Masadaktu ku cidal.`, exampleZh: `太陽出來了。` },
+      { id: `mauradtu`, amis: `mauradtu`, syllables: `ma‧u‧rad‧tu`, zh: `下雨了`, cat: 3, example: `Mauradtu anini.`, exampleZh: `今天下雨了。` },
+      { id: `cidalan`, amis: `cidalan`, syllables: `ci‧da‧lan`, zh: `晴天`, cat: 3, example: `Cidalan anini.`, exampleZh: `今天是晴天。` },
+
+      /* Stage 4: Dialogue & Pronouns (9 words) */
+      { id: `icuwa`, amis: `icuwa`, syllables: `i‧cu‧wa`, zh: `哪裡`, cat: 4, example: `Icuwa ku luma' nu misu?`, exampleZh: `你的家在哪裡？` },
+      { id: `luma`, amis: `luma'`, syllables: `lu‧ma'`, zh: `家／房子`, cat: 4, example: `Icuwa ku luma' nu misu?`, exampleZh: `你的家在哪裡？` },
+      { id: `namaka`, amis: `namaka`, syllables: `na‧ma‧ka`, zh: `來自／從`, cat: 4, example: `Namaka Tavalung kaku.`, exampleZh: `我來自太巴塱。` },
+      { id: `kaku`, amis: `kaku`, syllables: `ka‧ku`, zh: `我`, cat: 4, example: `Namaka Tavalung kaku.`, exampleZh: `我來自太巴塱。` },
+      { id: `kisu`, amis: `kisu`, syllables: `ki‧su`, zh: `你`, cat: 4, example: `Cima kisu?`, exampleZh: `你是誰？` },
+      { id: `cima`, amis: `cima`, syllables: `ci‧ma`, zh: `誰`, cat: 4, example: `Cima ku ngangan nu misu?`, exampleZh: `你叫什麼名字？` },
+      { id: `ngangan`, amis: `ngangan`, syllables: `nga‧ngan`, zh: `名字`, cat: 4, example: `Ci Lisin ku ngangan nu maku.`, exampleZh: `我的名字叫 Lisin。` },
+      { id: `kapah`, amis: `kapah`, syllables: `ka‧pah`, zh: `好／很好`, cat: 4, example: `Hay, kapah tu.`, exampleZh: `是的，都很好。` },
+      { id: `micudad`, amis: `micudad`, syllables: `mi‧cu‧dad`, zh: `讀書／上學`, cat: 4, example: `Micudad kaku i cacudadan.`, exampleZh: `我在學校讀書。` },
+
+      /* Stage 5: Nature & Field (9 words) */
+      { id: `cidal`, amis: `cidal`, syllables: `ci‧dal`, zh: `太陽`, cat: 5, example: `Masadaktu ku cidal.`, exampleZh: `太陽出來了。` },
+      { id: `vuhecalay`, amis: `vuhecalay`, syllables: `vu‧he‧ca‧lay`, zh: `白色的`, cat: 5, example: `U vuhecalay a kutem.`, exampleZh: `白色的雲。` },
+      { id: `kutem`, amis: `kutem`, syllables: `ku‧tem`, zh: `雲`, cat: 5, example: `U vuhecalay a kutem.`, exampleZh: `白色的雲。` },
+      { id: `varu`, amis: `varu`, syllables: `va‧ru`, zh: `花`, cat: 5, example: `Maulah kaku a paluma tu varu.`, exampleZh: `我喜歡種花。` },
+      { id: `rengus`, amis: `rengus`, syllables: `re‧ngus`, zh: `草`, cat: 5, example: `Langdaway ku rengus.`, exampleZh: `青綠色的草。` },
+      { id: `umaumahan`, amis: `umaumahan`, syllables: `u‧ma‧u‧ma‧han`, zh: `田野`, cat: 5, example: `I umaumahan.`, exampleZh: `在田野裡。` },
+      { id: `vuting`, amis: `vuting`, syllables: `vu‧ting`, zh: `魚`, cat: 5, example: `Maalatu ku vuting.`, exampleZh: `抓到魚了。` },
+      { id: `wacu`, amis: `wacu`, syllables: `wa‧cu`, zh: `狗`, cat: 5, example: `Ira ku wacu ako.`, exampleZh: `我有一隻狗。` },
+      { id: `kilang`, amis: `kilang`, syllables: `ki‧lang`, zh: `樹／木`, cat: 5, example: `Tarakaway a kilang.`, exampleZh: `高大的樹。` }
+    ];
+
+    var STAGES_META = [
+      { id: 1, shortTitle: `情境辨識關`, sub: `家人稱謂與早餐`, badge: `家園衛士`, icon: `shield-check`, sourceRef: `第 2 階第 1–2 課` },
+      { id: 2, shortTitle: `概念理解關`, sub: `部落與地理配對`, badge: `部落嚮導`, icon: `compass`, sourceRef: `第 2 階第 5–6 課` },
+      { id: 3, shortTitle: `操作程序關`, sub: `句型重組與數詞`, badge: `自然觀察家`, icon: `sun`, sourceRef: `第 2 階第 3、7 課` },
+      { id: 4, shortTitle: `判讀應用關`, sub: `生活對話情境`, badge: `對話達人`, icon: `message-circle`, sourceRef: `第 2 階第 4–5 課` },
+      { id: 5, shortTitle: `綜合任務關`, sub: `田野互動繪本`, badge: `部落大勇士`, icon: `award`, sourceRef: `第 2 階第 7–10 課` }
+    ];
+
+    var STAGE1_QUESTIONS = [
+      {
+        targetId: `vayi`,
+        promptZh: `請聽發音，選出正確的家人圖卡：`,
+        options: [`vayi`, `wama`, `wina`, `sava`],
+        hint1: `這位長輩頭髮銀白，在家裡常照顧弟弟妹妹喔！`,
+        hint2: `vayi 的音節像「va-yi」，指的是「祖母／阿嬤」。`,
+        explainZh: `答對了！「vayi」是阿嬤／祖母，課文說「U vayi, u wama, u wina...」。`
+      },
+      {
+        targetId: `wama`,
+        promptZh: `請聽發音，選出正確的家人圖卡：`,
+        options: [`vayi`, `wama`, `wina`, `sava`],
+        hint1: `聽聽看開頭的音「wa-」，是家裡的男家長或女家長呢？`,
+        hint2: `wama 的意思是「父親／爸爸」。`,
+        explainZh: `太棒了！「wama」是爸爸／父親，和「wina（媽媽）」是一對喔！`
+      },
+      {
+        targetId: `wina`,
+        promptZh: `請聽發音，選出正確的家人圖卡：`,
+        options: [`vayi`, `wama`, `wina`, `sava`],
+        hint1: `和 wama（爸爸）一樣是 wa/wi 開頭，每天細心照顧我們的是誰呢？`,
+        hint2: `wina 唸起來像「wi-na」，指的是「母親／媽媽」。`,
+        explainZh: `沒錯！「wina」就是母親／媽媽。`
+      },
+      {
+        targetId: `sava`,
+        promptZh: `請聽發音，選出正確的家人圖卡：`,
+        options: [`vayi`, `wama`, `wina`, `sava`],
+        hint1: `這個人年紀比「我（kaku）」小，在幼稚園讀書喔！`,
+        hint2: `sava 唸作「sa-va」，意思是「弟弟或妹妹」。`,
+        explainZh: `答對了！「sava」是弟弟／妹妹，「Micudad ku vavahiyan a sava nu maku i yuciing.」就是「我的妹妹讀幼稚園」。`
+      },
+      {
+        targetId: `epang`,
+        promptZh: `Maranam（吃早餐）時間到了！請聽發音選出早餐食物：`,
+        options: [`epang`, `guyu`, `vayi`, `sava`],
+        hint1: `這是早餐常吃到的香噴噴烘焙食物喔！`,
+        hint2: `epang（e-pang）指的是「麵包」。`,
+        explainZh: `太厲害了！「epang」就是麵包，早上吃 epang 最有元氣！`
+      },
+      {
+        targetId: `guyu`,
+        promptZh: `早餐還要搭配好喝的飲品！請聽發音選出正確圖卡：`,
+        options: [`epang`, `guyu`, `wama`, `wina`],
+        hint1: `它是白色營養的飲品，搭配 epang（麵包）剛剛好！`,
+        hint2: `guyu（gu-yu）的意思是「牛奶」。`,
+        explainZh: `恭喜全數通過！「guyu」就是牛奶。你們已經認識家人與早餐詞彙囉！`
+      }
+    ];
+
+    var STAGE2_ITEMS = [
+      { id: `tavalung`, amis: `Tavalung`, zh: `太巴塱`, category: `tribe`, desc: `花蓮光復鄉阿美族重要部落` },
+      { id: `pokpok`, amis: `Pokpok`, zh: `薄薄部落`, category: `tribe`, desc: `花蓮吉安鄉南勢阿美部落` },
+      { id: `lutuk`, amis: `lutuk`, zh: `山`, category: `env`, desc: `第 6 課「U lutuk atu sauwac」` },
+      { id: `sauwac`, amis: `sauwac`, zh: `溪流`, category: `env`, desc: `第 6 課「U lutuk atu sauwac」` },
+      { id: `navakuwan`, amis: `Navakuwan`, zh: `花蓮`, category: `tribe`, desc: `阿美族語稱呼花蓮地區` },
+      { id: `tarawadaw`, amis: `tarawadaw`, zh: `河川`, category: `env`, desc: `族人捕魚聚會的大河川` }
+    ];
+
+    var STAGE3_SENTENCE_TARGET = [`Masadaktu`, `ku`, `cidal`];
+    var STAGE3_NUM_TARGET = [
+      { id: `lalima`, amis: `lalima`, num: 5 },
+      { id: `enem`, amis: `enem`, num: 6 },
+      { id: `pitu`, amis: `pitu`, num: 7 },
+      { id: `valu`, amis: `valu`, num: 8 },
+      { id: `siwa`, amis: `siwa`, num: 9 },
+      { id: `muketep`, amis: `muketep`, num: 10 }
+    ];
+
+    var STAGE4_SCENARIOS = [
+      {
+        speaker: `Lisin（部落朋友）`,
+        questionAmis: `Icuwa ku luma' nu misu?`,
+        questionZh: `你的家在哪裡？`,
+        hint1: `問句裡的「Icuwa」是問「哪裡」，「luma'」是「家」。應該回答你從哪個部落來！`,
+        hint2: `最佳回答策略是使用第 5 課句型：「Namaka（來自）＋ 部落名稱 ＋ kaku（我）」。`,
+        correctId: `a`,
+        options: [
+          { id: `a`, amis: `Namaka Tavalung kaku.`, zh: `我來自太巴塱。`, feedback: `非常正確！當別人問「Icuwa ku luma' nu misu?」，回答「Namaka Tavalung kaku.」最自然有禮！` },
+          { id: `b`, amis: `Maranam kaku tu epang.`, zh: `我早餐吃麵包。`, feedback: `這句是在說早餐吃麵包（epang），沒有回答家在哪裡喔，再試一次！` },
+          { id: `c`, amis: `Masadaktu ku cidal.`, zh: `太陽出來了。`, feedback: `這句是在描述天氣「太陽出來了」，請再想一想問地點該怎麼答！` },
+          { id: `d`, amis: `Lalima ku tamedaw.`, zh: `有五個人。`, feedback: `「Lalima」是數字五，是在回答人數，不是回答家鄉地點喔！` }
+        ]
+      },
+      {
+        speaker: `Kacaw（同學）`,
+        questionAmis: `Icuwa kisu a micudad?`,
+        questionZh: `你在哪裡讀書？`,
+        hint1: `「micudad」是讀書，「icuwa」是哪裡，想想第 1 課課文主角在哪裡讀書？`,
+        hint2: `課文說：「Micudad kaku i cacudadan.（我在學校讀書）」。`,
+        correctId: `b`,
+        options: [
+          { id: `a`, amis: `U vuhecalay a kutem.`, zh: `白色的雲。`, feedback: `「vuhecalay a kutem」是白雲，不是讀書的地方喔！` },
+          { id: `b`, amis: `Micudad kaku i cacudadan.`, zh: `我在學校讀書。`, feedback: `答對了！「cacudadan」就是學校，完全切題！` },
+          { id: `c`, amis: `Minanum kaku tu guyu.`, zh: `我喝牛奶。`, feedback: `這句是喝牛奶，再聽聽問句「micudad（讀書）」的線索吧！` },
+          { id: `d`, amis: `Mauradtu anini.`, zh: `今天下雨了。`, feedback: `這是說今天下雨了，再找找看有「cacudadan（學校）」的句子！` }
+        ]
+      },
+      {
+        speaker: `Panay（部落長輩）`,
+        questionAmis: `Papina ku tamedaw nu luma' nu misu?`,
+        questionZh: `你們家有幾個人？`,
+        hint1: `「Papina」用來問「有幾個」，需要回答家裡的「人數（lalima）」！`,
+        hint2: `還記得第 1 課第一句嗎？「Lalima ku tamedaw nu luma' nu niyam.」。`,
+        correctId: `c`,
+        options: [
+          { id: `a`, amis: `U lutuk atu sauwac.`, zh: `山和溪流。`, feedback: `這是大自然風景「山和溪流」，不是家裡人數喔！` },
+          { id: `b`, amis: `Namaka Pokpok kaku.`, zh: `我來自薄薄部落。`, feedback: `這是介紹家鄉來自哪裡，不是回答有幾個人喔！` },
+          { id: `c`, amis: `Lalima ku tamedaw nu luma' nu niyam.`, zh: `我們家有五個人。`, feedback: `太棒了！你們已經能流利運用南勢阿美語進行生活對話了！` },
+          { id: `d`, amis: `Masadaktu ku cidal.`, zh: `太陽出來了。`, feedback: `這是太陽出來了，再找找含有數字「lalima（五）」的答案！` }
+        ]
+      }
+    ];
+
+    var STAGE5_HOTSPOTS = [
+      { id: `cidal`, num: `①`, targetLabel: `cidal`, zh: `太陽`, sentence: `Masadaktu ku cidal.`, sentenceZh: `太陽出來了。`, x: 18, y: 20, hint1: `它在天空最上方，發出金黃色光芒！`, hint2: `「Masadaktu ku cidal」裡的 cidal 就是太陽。` },
+      { id: `kutem`, num: `②`, targetLabel: `vuhecalay a kutem`, zh: `白雲`, sentence: `U vuhecalay a kutem.`, sentenceZh: `那是白色的雲。`, x: 64, y: 22, hint1: `它軟綿綿地飄在藍天中，是白色的（vuhecalay）。`, hint2: `「vuhecalay a kutem」就是「白色的雲」。` },
+      { id: `varu`, num: `③`, targetLabel: `varu`, zh: `花`, sentence: `Vangcal ku varu.`, sentenceZh: `花朵很漂亮。`, x: 26, y: 78, hint1: `它在草地上盛開，有粉紅和黃色的花瓣！`, hint2: `在阿美語中，「varu（va-ru）」就是花朵。` },
+      { id: `rengus`, num: `④`, targetLabel: `rengus`, zh: `草`, sentence: `Langdaway ku rengus.`, sentenceZh: `青綠色的草。`, x: 76, y: 81, hint1: `一片綠油油、長在地面上的植物是什麼呢？`, hint2: `「rengus（re-ngus）」代表小草、草地。` },
+      { id: `umaumahan`, num: `⑤`, targetLabel: `umaumahan`, zh: `田野`, sentence: `I umaumahan kami.`, sentenceZh: `我們在田野裡。`, x: 52, y: 58, hint1: `這是一整片寬闊、種植作物的鄉間大地！`, hint2: `第 10 課標題「I umaumahan」裡的 umaumahan 就是田野。` }
+    ];
+
+    /* ========================================================================
+       2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ======================================================================== */
+    var DEFAULT_PROGRESS = {
+      unlockedStage: 1,
+      clearedStages: [],
+      activeStage: 1,
+      audioEnabled: true,
+      stage1Idx: 0,
+      stage2Placed: {},
+      stage3Step: 1,
+      stage4Idx: 0,
+      stage5Solved: []
+    };
+
+    var appState = cloneProgress(DEFAULT_PROGRESS);
+    var uiState = {
+      lexiconCat: 0,
+      hintLevel: 0,
+      stage1Feedback: null,
+      stage1WrongIds: [],
+      stage2SelectedId: null,
+      stage2Feedback: null,
+      stage3SentenceBank: [`cidal`, `Masadaktu`, `ku`],
+      stage3SentenceBuilt: [],
+      stage3SentenceFeedback: null,
+      stage3NumBank: [`pitu`, `muketep`, `lalima`, `siwa`, `enem`, `valu`],
+      stage3NumBuilt: [],
+      stage3NumFeedback: null,
+      stage4Feedback: null,
+      stage4WrongIds: [],
+      stage5ActiveHotspot: `cidal`,
+      stage5Feedback: null,
+      speakingWordId: null
+    };
+
+    function cloneProgress(src) {
+      return {
+        unlockedStage: Number(src.unlockedStage) || 1,
+        clearedStages: Array.isArray(src.clearedStages) ? src.clearedStages.slice() : [],
+        activeStage: Number(src.activeStage) || 1,
+        audioEnabled: typeof src.audioEnabled === `boolean` ? src.audioEnabled : true,
+        stage1Idx: Number(src.stage1Idx) || 0,
+        stage2Placed: src.stage2Placed && typeof src.stage2Placed === `object` ? Object.assign({}, src.stage2Placed) : {},
+        stage3Step: Number(src.stage3Step) || 1,
+        stage4Idx: Number(src.stage4Idx) || 0,
+        stage5Solved: Array.isArray(src.stage5Solved) ? src.stage5Solved.slice() : []
+      };
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && saved[STORAGE_KEY]) {
+            appState = cloneProgress(saved[STORAGE_KEY]);
+          }
+        }
+      } catch (err) {
+        /* Fallback cleanly to default state */
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          var payload = {};
+          payload[STORAGE_KEY] = cloneProgress(appState);
+          await window.notebookAppApi.setAppState(payload);
+        }
+      } catch (err) {
+        /* Ignore storage errors gracefully */
+      }
+    }
+
+    function announceSR(message) {
+      var el = document.getElementById(`sr-announcer`);
+      if (el) {
+        el.textContent = ``;
+        setTimeout(function() {
+          el.textContent = message;
+        }, 40);
+      }
+    }
+
+    /* ========================================================================
+       3. SYNTHESIZED AUDIO & PRONUNCIATION ENGINE (No External Audio URLs)
+       ======================================================================== */
+    var audioCtx = null;
+
+    function getAudioContext() {
+      if (!appState.audioEnabled) return null;
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === `suspended` && typeof audioCtx.resume === `function`) {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration, type, delaySec, gainVal) {
+      var ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime + (delaySec || 0);
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || `sine`;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal || 0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        /* Safe fallback in headless environments */
+      }
+    }
+
+    function playSuccessSfx() {
+      playTone(523.25, 0.14, `triangle`, 0, 0.15);
+      playTone(659.25, 0.14, `triangle`, 0.1, 0.15);
+      playTone(783.99, 0.24, `triangle`, 0.2, 0.16);
+    }
+
+    function playErrorSfx() {
+      playTone(310, 0.16, `sine`, 0, 0.12);
+      playTone(250, 0.22, `sine`, 0.14, 0.12);
+    }
+
+    function playPopSfx() {
+      playTone(580, 0.08, `sine`, 0, 0.08);
+    }
+
+    function playBadgeFanfare() {
+      playTone(523.25, 0.13, `triangle`, 0, 0.15);
+      playTone(659.25, 0.13, `triangle`, 0.11, 0.15);
+      playTone(783.99, 0.13, `triangle`, 0.22, 0.15);
+      playTone(1046.5, 0.35, `triangle`, 0.33, 0.18);
+    }
+
+    function toAmisPhoneticSpeech(text) {
+      /* Map Nanshi Amis orthography closer to natural phonetic pronunciation for Web Speech */
+      var cleaned = String(text || ``)
+        .replace(/’|'/g, ` `)
+        .replace(/cidal/gi, `tsee dahl`)
+        .replace(/vuhecalay/gi, `voo heh tsah lie`)
+        .replace(/tavalung/gi, `tah vah loong`)
+        .replace(/pokpok/gi, `pok pok`)
+        .replace(/cacudadan/gi, `tsah tsoo dah dahn`)
+        .replace(/micudad/gi, `mee tsoo dahd`)
+        .replace(/masadaktu/gi, `mah sah dahk too`)
+        .replace(/umaumahan/gi, `oo mah oo mah hahn`)
+        .replace(/vayi/gi, `vah yee`)
+        .replace(/wama/gi, `wah mah`)
+        .replace(/wina/gi, `wee nah`)
+        .replace(/sava/gi, `sah vah`)
+        .replace(/epang/gi, `eh pahng`)
+        .replace(/guyu/gi, `goo yoo`)
+        .replace(/lutuk/gi, `loo took`)
+        .replace(/sauwac/gi, `sah oo wahts`)
+        .replace(/lalima/gi, `lah lee mah`)
+        .replace(/enem/gi, `eh nem`)
+        .replace(/pitu/gi, `pee too`)
+        .replace(/valu/gi, `vah loo`)
+        .replace(/siwa/gi, `see wah`)
+        .replace(/muketep/gi, `moo keh tep`)
+        .replace(/kutem/gi, `koo tem`)
+        .replace(/varu/gi, `vah roo`)
+        .replace(/rengus/gi, `reng oos`)
+        .replace(/icuwa/gi, `ee tsoo wah`)
+        .replace(/namaka/gi, `nah mah kah`)
+        .replace(/kaku/gi, `kah koo`);
+      return cleaned;
+    }
+
+    function playAmisText(text, triggerBtn) {
+      if (!appState.audioEnabled) {
+        announceSR(`目前已關閉音效，文字為：` + text);
+        return;
+      }
+      /* Rhythmic syllable chime */
+      var parts = String(text || ``).split(/[\s‧]+/).filter(Boolean);
+      var count = Math.min(Math.max(parts.length, 1), 5);
+      for (var i = 0; i < count; i++) {
+        playTone(440 + i * 55, 0.09, `sine`, i * 0.11, 0.09);
+      }
+
+      if (triggerBtn) {
+        triggerBtn.classList.add(`is-speaking`);
+        setTimeout(function() {
+          if (triggerBtn) triggerBtn.classList.remove(`is-speaking`);
+        }, 700);
+      }
+
+      try {
+        if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(toAmisPhoneticSpeech(text));
+          utter.lang = `en-US`;
+          utter.rate = 0.85;
+          utter.pitch = 1.05;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {
+        /* Ignore speechSynthesis errors in restricted environments */
+      }
+      announceSR(`正在播放族語發音：` + text);
+    }
+
+    function playWordById(wordId, btn) {
+      var found = null;
+      for (var i = 0; i < LEXICON_WORDS.length; i++) {
+        if (LEXICON_WORDS[i].id === wordId) {
+          found = LEXICON_WORDS[i];
+          break;
+        }
+      }
+      var spoken = found ? found.amis : wordId;
+      playAmisText(spoken, btn);
+    }
+
+    function toggleAudioEnabled() {
+      appState.audioEnabled = !appState.audioEnabled;
+      var btn = document.getElementById(`btn-toggle-audio`);
+      var label = document.getElementById(`audio-status-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.audioEnabled ? `true` : `false`);
+      if (label) label.textContent = appState.audioEnabled ? `音效：開啟` : `音效：靜音`;
+      if (appState.audioEnabled) playPopSfx();
+      persistState();
+    }
+
+    function toggleCoopGuide() {
+      var panel = document.getElementById(`coop-guide-panel`);
+      var btn = document.getElementById(`btn-toggle-guide`);
+      if (!panel || !btn) return;
+      var isHidden = panel.classList.contains(`hidden`);
+      if (isHidden) {
+        panel.classList.remove(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        panel.classList.add(`hidden`);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+      playPopSfx();
+    }
+
+    /* ========================================================================
+       4. CUSTOM VECTOR ILLUSTRATIONS (Tokenized Colors, ARIA-Hidden)
+       ======================================================================== */
+    function getIllustrationSvg(id) {
+      if (id === `vayi`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--primary-container)"/>
+          <circle cx="60" cy="24" r="14" fill="var(--illus-hair-silver)"/>
+          <path d="M26 108 C26 82, 94 82, 94 108 Z" fill="var(--illus-cloth-red)"/>
+          <path d="M40 88 L60 104 L80 88" fill="none" stroke="var(--illus-cloth-white)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="54" r="24" fill="var(--illus-skin)"/>
+          <path d="M36 52 C36 32, 84 32, 84 52 C74 42, 46 42, 36 52 Z" fill="var(--illus-hair-silver)"/>
+          <rect x="37" y="40" width="46" height="6" rx="3" fill="var(--illus-cloth-red)"/>
+          <circle cx="51" cy="56" r="3" fill="var(--on-surface)"/>
+          <circle cx="69" cy="56" r="3" fill="var(--on-surface)"/>
+          <path d="M52 66 Q60 72 68 66" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (id === `wama`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--tertiary-container)"/>
+          <path d="M26 108 C26 80, 94 80, 94 108 Z" fill="var(--illus-cloth-blue)"/>
+          <rect x="46" y="84" width="28" height="24" fill="var(--illus-cloth-red)"/>
+          <circle cx="60" cy="54" r="24" fill="var(--illus-skin)"/>
+          <path d="M35 50 C36 28, 84 28, 85 50 C76 38, 44 38, 35 50 Z" fill="var(--illus-hair)"/>
+          <circle cx="51" cy="56" r="3" fill="var(--on-surface)"/>
+          <circle cx="69" cy="56" r="3" fill="var(--on-surface)"/>
+          <path d="M51 66 Q60 72 69 66" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (id === `wina`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--secondary-container)"/>
+          <path d="M32 54 C32 28, 88 28, 88 54 L90 88 L30 88 Z" fill="var(--illus-hair)"/>
+          <path d="M26 108 C26 82, 94 82, 94 108 Z" fill="var(--illus-cloth-red)"/>
+          <circle cx="60" cy="55" r="23" fill="var(--illus-skin)"/>
+          <path d="M38 48 C46 36, 74 36, 82 48" fill="var(--illus-hair)"/>
+          <circle cx="76" cy="36" r="6" fill="var(--illus-flower-pink)"/>
+          <circle cx="51" cy="56" r="3" fill="var(--on-surface)"/>
+          <circle cx="69" cy="56" r="3" fill="var(--on-surface)"/>
+          <path d="M52 66 Q60 73 68 66" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (id === `sava`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--positive-container)"/>
+          <path d="M32 108 C32 84, 88 84, 88 108 Z" fill="var(--illus-sun)"/>
+          <circle cx="60" cy="58" r="22" fill="var(--illus-skin)"/>
+          <path d="M37 54 C38 33, 82 33, 83 54 C72 44, 48 44, 37 54 Z" fill="var(--illus-hair)"/>
+          <circle cx="52" cy="59" r="3" fill="var(--on-surface)"/>
+          <circle cx="68" cy="59" r="3" fill="var(--on-surface)"/>
+          <path d="M52 67 Q60 74 68 67" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="44" cy="64" r="3.5" fill="var(--illus-flower-pink)" opacity="0.5"/>
+          <circle cx="76" cy="64" r="3.5" fill="var(--illus-flower-pink)" opacity="0.5"/>
+        </svg>`;
+      }
+      if (id === `epang`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--warning-container)"/>
+          <ellipse cx="60" cy="66" rx="38" ry="24" fill="var(--illus-bread)"/>
+          <ellipse cx="60" cy="60" rx="33" ry="18" fill="var(--illus-bread-inner)"/>
+          <path d="M40 54 L48 64 M56 51 L64 62 M72 54 L80 64" stroke="var(--illus-bread)" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (id === `guyu`) {
+        return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="var(--tertiary-container)"/>
+          <polygon points="40,42 80,42 74,26 46,26" fill="var(--illus-milk-band)"/>
+          <rect x="40" y="42" width="40" height="54" rx="5" fill="var(--illus-milk)" stroke="var(--illus-milk-band)" stroke-width="3"/>
+          <rect x="40" y="58" width="40" height="16" fill="var(--illus-milk-band)"/>
+          <circle cx="60" cy="66" r="5" fill="var(--illus-milk)"/>
+        </svg>`;
+      }
+      return ``;
+    }
+
+    function getPictureBookSvg() {
+      return `<svg viewBox="0 0 800 420" class="w-full h-auto block" role="img" aria-label="南勢阿美語田野繪本插圖，包含太陽、白雲、高山、花朵、青草與田野">
+        <!-- Sky -->
+        <rect x="0" y="0" width="800" height="250" fill="var(--illus-sky)"/>
+        <rect x="0" y="0" width="800" height="100" fill="var(--illus-sky-top)" opacity="0.55"/>
+
+        <!-- Sun (cidal) -->
+        <g>
+          <circle cx="144" cy="84" r="46" fill="var(--illus-sun-ray)" opacity="0.35"/>
+          <circle cx="144" cy="84" r="34" fill="var(--illus-sun)"/>
+          <path d="M144 34 V20 M144 134 V148 M94 84 H80 M194 84 H208 M108 48 L98 38 M180 120 L190 130 M180 48 L190 38 M108 120 L98 130" stroke="var(--illus-sun-ray)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <!-- White Clouds (vuhecalay a kutem) -->
+        <g fill="var(--illus-cloud)">
+          <circle cx="480" cy="92" r="28"/>
+          <circle cx="515" cy="80" r="36"/>
+          <circle cx="554" cy="94" r="26"/>
+          <rect x="478" y="88" width="78" height="32" rx="16"/>
+          <circle cx="655" cy="112" r="22"/>
+          <circle cx="684" cy="104" r="28"/>
+          <circle cx="714" cy="114" r="20"/>
+          <rect x="652" y="110" width="64" height="24" rx="12"/>
+        </g>
+
+        <!-- Mountains (lutuk) -->
+        <path d="M-20 255 L140 135 L310 255 Z" fill="var(--illus-mountain-dark)"/>
+        <path d="M210 255 L395 115 L580 255 Z" fill="var(--illus-mountain)"/>
+        <path d="M470 255 L665 130 L830 255 Z" fill="var(--illus-mountain-dark)"/>
+
+        <!-- Field (umaumahan) -->
+        <path d="M0 245 Q400 215 800 245 L800 420 L0 420 Z" fill="var(--illus-field)"/>
+        <path d="M120 265 Q410 235 720 275 L760 330 Q400 305 80 325 Z" fill="var(--illus-field-soil)" opacity="0.35"/>
+        <path d="M150 285 Q410 260 690 292" fill="none" stroke="var(--illus-mountain)" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>
+
+        <!-- Stream (sauwac) -->
+        <path d="M350 240 C390 275, 290 315, 345 420 L405 420 C355 315, 445 275, 380 238 Z" fill="var(--illus-river)"/>
+        <path d="M366 258 Q376 285 358 312 M352 340 Q346 372 365 402" fill="none" stroke="var(--illus-river-foam)" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Grass tufts (rengus) -->
+        <g fill="var(--illus-grass)">
+          <path d="M560 365 Q570 325 585 365 Q595 318 612 365 Q626 330 636 365 Z"/>
+          <path d="M620 380 Q632 335 648 380 Q660 328 676 380 Q690 345 702 380 Z"/>
+          <path d="M90 375 Q102 335 116 375 Q128 330 142 375 Z"/>
+        </g>
+
+        <!-- Flowers (varu) -->
+        <g>
+          <path d="M195 365 V322" stroke="var(--illus-mountain-dark)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="185" cy="316" r="10" fill="var(--illus-flower-pink)"/>
+          <circle cx="205" cy="316" r="10" fill="var(--illus-flower-pink)"/>
+          <circle cx="195" cy="306" r="10" fill="var(--illus-flower-pink)"/>
+          <circle cx="195" cy="326" r="10" fill="var(--illus-flower-pink)"/>
+          <circle cx="195" cy="316" r="8" fill="var(--illus-flower-yellow)"/>
+
+          <path d="M245 375 V338" stroke="var(--illus-mountain-dark)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="237" cy="333" r="8" fill="var(--illus-flower-yellow)"/>
+          <circle cx="253" cy="333" r="8" fill="var(--illus-flower-yellow)"/>
+          <circle cx="245" cy="325" r="8" fill="var(--illus-flower-yellow)"/>
+          <circle cx="245" cy="341" r="8" fill="var(--illus-flower-yellow)"/>
+          <circle cx="245" cy="333" r="6" fill="var(--illus-flower-pink)"/>
+        </g>
+      </svg>`;
+    }
+
+    /* ========================================================================
+       5. RENDER HEADER, BADGE SHELF & 5-STAGE MAP
+       ======================================================================== */
+    function renderTopStatus() {
+      var clearedCount = appState.clearedStages.length;
+      var summaryEl = document.getElementById(`progress-summary-text`);
+      if (summaryEl) {
+        summaryEl.textContent = `已完成 ` + clearedCount + ` / 5 關 · ` + clearedCount + ` 枚徽章`;
+      }
+
+      var barEl = document.getElementById(`progress-bar-fill`);
+      if (barEl) {
+        var pct = Math.round((clearedCount / 5) * 100);
+        barEl.style.width = pct + `%`;
+        var track = barEl.parentElement;
+        if (track) track.setAttribute(`aria-valuenow`, String(clearedCount));
+      }
+
+      var audioBtn = document.getElementById(`btn-toggle-audio`);
+      var audioLabel = document.getElementById(`audio-status-label`);
+      if (audioBtn) audioBtn.setAttribute(`aria-pressed`, appState.audioEnabled ? `true` : `false`);
+      if (audioLabel) audioLabel.textContent = appState.audioEnabled ? `音效：開啟` : `音效：靜音`;
+
+      var shelf = document.getElementById(`badge-shelf`);
+      if (shelf) {
+        var html = ``;
+        for (var i = 0; i < STAGES_META.length; i++) {
+          var st = STAGES_META[i];
+          var earned = appState.clearedStages.indexOf(st.id) !== -1;
+          var styleStr = earned
+            ? `background-color: var(--positive-container); color: var(--on-positive-container); border: 2px solid var(--positive);`
+            : `background-color: var(--surface-container); color: var(--on-surface-variant); border: 2px dashed var(--outline-variant);`;
+          html += `<span class="pill-badge" style="` + styleStr + `">` +
+            `<i data-lucide="` + (earned ? st.icon : `lock`) + `" class="w-4 h-4" aria-hidden="true"></i>` +
+            st.badge + (earned ? ` ✓` : ``) +
+            `</span>`;
+        }
+        shelf.innerHTML = html;
+      }
+    }
+
+    function renderStageMap() {
+      var grid = document.getElementById(`stage-map-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < STAGES_META.length; i++) {
+        var st = STAGES_META[i];
+        var isUnlocked = st.id <= appState.unlockedStage;
+        var isCleared = appState.clearedStages.indexOf(st.id) !== -1;
+        var isActive = appState.activeStage === st.id;
+        var cls = `stage-tab` + (isActive ? ` is-active` : ``) + (isCleared ? ` is-cleared` : ``);
+        var statusTxt = isCleared ? `已通關` : (isUnlocked ? `探索中` : `需先完成第 ` + (st.id - 1) + ` 關`);
+        var iconName = isCleared ? `check-circle-2` : (isUnlocked ? st.icon : `lock`);
+
+        html += `<button type="button" class="` + cls + `" ` +
+          (isUnlocked ? `` : `disabled `) +
+          `aria-current="` + (isActive ? `step` : `false`) + `" ` +
+          `onclick="switchStage(` + st.id + `)">` +
+          `<div class="flex items-center justify-between w-full gap-2">` +
+            `<span class="kicker-label">關卡 ` + st.id + `</span>` +
+            `<i data-lucide="` + iconName + `" class="w-5 h-5" aria-hidden="true"></i>` +
+          `</div>` +
+          `<strong class="text-lg font-extrabold">` + st.shortTitle + `</strong>` +
+          `<span class="text-sm" style="color: var(--on-surface-variant);">` + st.sub + `</span>` +
+          `<span class="text-xs font-bold mt-auto pt-1">` + statusTxt + `</span>` +
+        `</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function switchStage(stageId) {
+      if (stageId > appState.unlockedStage) return;
+      appState.activeStage = stageId;
+      uiState.hintLevel = 0;
+      uiState.stage1Feedback = null;
+      uiState.stage2Feedback = null;
+      uiState.stage3SentenceFeedback = null;
+      uiState.stage3NumFeedback = null;
+      uiState.stage4Feedback = null;
+      uiState.stage5Feedback = null;
+      playPopSfx();
+      persistState();
+      renderAll();
+    }
+
+    function completeStage(stageId) {
+      if (appState.clearedStages.indexOf(stageId) === -1) {
+        appState.clearedStages.push(stageId);
+      }
+      if (stageId < 5 && appState.unlockedStage < stageId + 1) {
+        appState.unlockedStage = stageId + 1;
+      }
+      playBadgeFanfare();
+      persistState();
+      renderTopStatus();
+      renderStageMap();
+    }
+
+    /* ========================================================================
+       6. TWO-TIER HINT COMPONENT
+       ======================================================================== */
+    function renderHintControls(hint1Text, hint2Text) {
+      var h = `<div class="flex flex-col gap-3 pt-2">` +
+        `<div class="flex flex-wrap items-center gap-2">` +
+          `<button type="button" class="btn btn-surface" aria-expanded="` + (uiState.hintLevel >= 1 ? `true` : `false`) + `" onclick="setHintLevel(1)">` +
+            `<i data-lucide="lightbulb" class="w-5 h-5" aria-hidden="true"></i>` +
+            `提示 1：思考方向` +
+          `</button>` +
+          `<button type="button" class="btn btn-surface" aria-expanded="` + (uiState.hintLevel >= 2 ? `true` : `false`) + `" onclick="setHintLevel(2)">` +
+            `<i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>` +
+            `提示 2：答案線索` +
+          `</button>` +
+        `</div>`;
+
+      if (uiState.hintLevel >= 1) {
+        h += `<div class="hint-box">` +
+          `<div class="font-bold">💡 提示 1（思考方向）：</div>` +
+          `<div>` + hint1Text + `</div>`;
+        if (uiState.hintLevel >= 2) {
+          h += `<div class="font-bold mt-2 pt-2" style="border-top: 1px solid var(--warning);">🔎 提示 2（答案線索）：</div>` +
+            `<div>` + hint2Text + `</div>`;
+        }
+        h += `</div>`;
+      }
+      h += `</div>`;
+      return h;
+    }
+
+    function setHintLevel(level) {
+      if (uiState.hintLevel === level) {
+        uiState.hintLevel = level - 1;
+      } else {
+        uiState.hintLevel = level;
+      }
+      playPopSfx();
+      renderActiveStage();
+    }
+
+    function renderFeedbackBox(fb) {
+      if (!fb) return ``;
+      var cls = fb.ok ? `is-success` : `is-error`;
+      var icon = fb.ok ? `check-circle-2` : `x-circle`;
+      return `<div class="feedback-banner ` + cls + `" role="status">` +
+        `<i data-lucide="` + icon + `" class="w-6 h-6 shrink-0 mt-0.5" aria-hidden="true"></i>` +
+        `<div class="flex flex-col gap-1">` +
+          `<div class="font-extrabold">` + (fb.ok ? `答對了！` : `再試一次喔！`) + `</div>` +
+          `<div>` + fb.msg + `</div>` +
+        `</div>` +
+      `</div>`;
+    }
+
+    /* ========================================================================
+       7. STAGE 1: CONTEXT RECOGNITION (Audio + Picture Cards)
+       ======================================================================== */
+    function renderStage1(container) {
+      var isFinished = appState.stage1Idx >= STAGE1_QUESTIONS.length;
+      var meta = STAGES_META[0];
+
+      if (isFinished) {
+        container.innerHTML = `<div class="flex flex-col gap-6 items-start">` +
+          `<span class="pill-badge">` + meta.sourceRef + ` · 關卡 1 完成</span>` +
+          `<h2 class="section-heading">🎉 恭喜獲得「` + meta.badge + `」徽章！</h2>` +
+          `<p class="m-0 text-lg">你們已經學會聽音辨識阿嬤（vayi）、爸爸（wama）、媽媽（wina）、弟妹（sava）、麵包（epang）與牛奶（guyu）囉！</p>` +
+          `<div class="flex flex-wrap gap-3">` +
+            `<button type="button" class="btn btn-primary" onclick="switchStage(2)">前往關卡 2：概念理解關 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i></button>` +
+            `<button type="button" class="btn btn-surface" onclick="restartStage1()">再挑戰一次關卡 1</button>` +
+          `</div>` +
+        `</div>`;
+        return;
+      }
+
+      var q = STAGE1_QUESTIONS[appState.stage1Idx];
+      var targetWord = LEXICON_WORDS.find(function(w) { return w.id === q.targetId; });
+      var isSolved = uiState.stage1Feedback && uiState.stage1Feedback.ok;
+
+      var cardsHtml = ``;
+      for (var i = 0; i < q.options.length; i++) {
+        var optId = q.options[i];
+        var wObj = LEXICON_WORDS.find(function(w) { return w.id === optId; });
+        var isWrong = uiState.stage1WrongIds.indexOf(optId) !== -1;
+        var isCorrectCard = isSolved && optId === q.targetId;
+        var cardCls = `choice-card` + (isCorrectCard ? ` is-correct` : (isWrong ? ` is-wrong` : ``));
+
+        cardsHtml += `<button type="button" class="` + cardCls + `" ` +
+          (isSolved ? `disabled ` : ``) +
+          `aria-label="圖片選項 ` + wObj.zh + `" ` +
+          `onclick="handleStage1Pick('` + optId + `')">` +
+          getIllustrationSvg(optId) +
+          `<span class="text-lg font-extrabold">` + wObj.zh + `</span>` +
+          (isCorrectCard ? `<span class="pill-badge">` + wObj.amis + ` ✓</span>` : ``) +
+        `</button>`;
+      }
+
+      container.innerHTML = `<div class="flex flex-col gap-5">` +
+        `<div class="flex flex-wrap items-center justify-between gap-2">` +
+          `<div class="flex flex-wrap items-center gap-2">` +
+            `<span class="pill-badge">關卡 1 · 情境辨識關</span>` +
+            `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+          `</div>` +
+          `<span class="font-bold text-base">第 ` + (appState.stage1Idx + 1) + ` / ` + STAGE1_QUESTIONS.length + ` 題</span>` +
+        `</div>` +
+
+        `<h2 class="section-heading">` + q.promptZh + `</h2>` +
+
+        `<div class="flex flex-wrap items-center gap-4 p-4 rounded-2xl" style="background-color: var(--surface-container);">` +
+          `<button type="button" class="btn btn-primary" onclick="playWordById('` + q.targetId + `', this)">` +
+            `<i data-lucide="volume-2" class="w-6 h-6" aria-hidden="true"></i>` +
+            `點擊聆聽族語發音` +
+          `</button>` +
+          `<div class="flex flex-col">` +
+            `<span class="text-sm font-bold" style="color: var(--on-surface-variant);">發音音節參考</span>` +
+            `<span class="text-xl font-extrabold" style="color: var(--primary);">` + targetWord.syllables + `</span>` +
+          `</div>` +
+        `</div>` +
+
+        `<div class="choice-grid-2">` + cardsHtml + `</div>` +
+
+        renderFeedbackBox(uiState.stage1Feedback) +
+
+        (isSolved ? `<div class="flex justify-end"><button type="button" class="btn btn-positive" onclick="nextStage1Question()">` +
+          (appState.stage1Idx + 1 < STAGE1_QUESTIONS.length ? `下一題` : `領取「家園衛士」徽章`) +
+          ` <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i></button></div>` : ``) +
+
+        renderHintControls(q.hint1, q.hint2) +
+      `</div>`;
+    }
+
+    function handleStage1Pick(optId) {
+      var q = STAGE1_QUESTIONS[appState.stage1Idx];
+      if (optId === q.targetId) {
+        uiState.stage1Feedback = { ok: true, msg: q.explainZh };
+        playSuccessSfx();
+      } else {
+        if (uiState.stage1WrongIds.indexOf(optId) === -1) {
+          uiState.stage1WrongIds.push(optId);
+        }
+        var picked = LEXICON_WORDS.find(function(w) { return w.id === optId; });
+        uiState.stage1Feedback = {
+          ok: false,
+          msg: `這張是「` + picked.zh + `（` + picked.amis + `）」，再聽一次發音試試看喔！`
+        };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    function nextStage1Question() {
+      appState.stage1Idx += 1;
+      uiState.hintLevel = 0;
+      uiState.stage1Feedback = null;
+      uiState.stage1WrongIds = [];
+      if (appState.stage1Idx >= STAGE1_QUESTIONS.length) {
+        completeStage(1);
+      } else {
+        playPopSfx();
+        persistState();
+      }
+      renderActiveStage();
+    }
+
+    function restartStage1() {
+      appState.stage1Idx = 0;
+      uiState.hintLevel = 0;
+      uiState.stage1Feedback = null;
+      uiState.stage1WrongIds = [];
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    /* ========================================================================
+       8. STAGE 2: CONCEPT MATCHING (Drag & Drop + Click-to-Classify)
+       ======================================================================== */
+    function renderStage2(container) {
+      var meta = STAGES_META[1];
+      var isCleared = appState.clearedStages.indexOf(2) !== -1 && uiState.stage2Feedback && uiState.stage2Feedback.ok;
+      var unplacedItems = [];
+      var tribeItems = [];
+      var envItems = [];
+
+      for (var i = 0; i < STAGE2_ITEMS.length; i++) {
+        var it = STAGE2_ITEMS[i];
+        var zone = appState.stage2Placed[it.id];
+        if (zone === `tribe`) tribeItems.push(it);
+        else if (zone === `env`) envItems.push(it);
+        else unplacedItems.push(it);
+      }
+
+      function buildChips(list, placed) {
+        if (list.length === 0) {
+          return `<span class="text-sm" style="color: var(--on-surface-variant);">` +
+            (placed ? `可拖曳或點擊上方字卡放入此區` : `所有詞彙都已分類完畢！請按下方「檢查分類結果」`) +
+          `</span>`;
+        }
+        var out = ``;
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          var isSel = uiState.stage2SelectedId === item.id;
+          var cls = `word-chip` + (isSel ? ` is-selected` : (placed ? ` is-placed` : ``));
+          out += `<div class="inline-flex items-center gap-1">` +
+            `<button type="button" draggable="true" class="` + cls + `" ` +
+              `ondragstart="onStage2DragStart(event, '` + item.id + `')" ` +
+              `onclick="selectStage2Card('` + item.id + `')">` +
+              `<span>` + item.amis + `</span>` +
+              `<span class="text-sm font-medium opacity-85">（` + item.zh + `）</span>` +
+            `</button>` +
+            `<button type="button" class="btn btn-surface" style="padding: 0 10px;" aria-label="播放 ` + item.amis + ` 發音" onclick="playAmisText('` + item.amis + `', this)">` +
+              `<i data-lucide="volume-2" class="w-4 h-4" aria-hidden="true"></i>` +
+            `</button>` +
+          `</div>`;
+        }
+        return out;
+      }
+
+      var readyTargetCls = uiState.stage2SelectedId ? ` is-ready-target` : ``;
+
+      container.innerHTML = `<div class="flex flex-col gap-5">` +
+        `<div class="flex flex-wrap items-center justify-between gap-2">` +
+          `<div class="flex flex-wrap items-center gap-2">` +
+            `<span class="pill-badge">關卡 2 · 概念理解關</span>` +
+            `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+          `</div>` +
+          `<span class="font-bold text-base">已放置 ` + (STAGE2_ITEMS.length - unplacedItems.length) + ` / ` + STAGE2_ITEMS.length + ` 張字卡</span>` +
+        `</div>` +
+
+        `<h2 class="section-heading">請將南勢阿美語字卡分類到「部落名稱」或「地理環境」</h2>` +
+        `<p class="m-0 text-base" style="color: var(--on-surface-variant);">操作提示：可以直接<strong>拖曳</strong>字卡，或先<strong>點擊字卡</strong>再點擊下方的分類框（點擊已放入的字卡可移回）。</p>` +
+
+        /* Tray of unplaced items */
+        `<div class="p-4 rounded-2xl flex flex-wrap gap-3 items-center" style="background-color: var(--surface-container);">` +
+          buildChips(unplacedItems, false) +
+        `</div>` +
+
+        /* Two Target Drop Zones */
+        `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` +
+          `<div class="drop-zone` + readyTargetCls + `" ` +
+            `ondragover="onStage2DragOver(event)" ` +
+            `ondragleave="onStage2DragLeave(event)" ` +
+            `ondrop="onStage2Drop(event, 'tribe')">` +
+            `<div class="flex items-center justify-between gap-2">` +
+              `<h3 class="text-xl font-extrabold m-0">🏡 部落名稱／地名</h3>` +
+              `<button type="button" class="btn btn-secondary" onclick="placeSelectedInZone('tribe')">放入這區</button>` +
+            `</div>` +
+            `<div class="flex flex-wrap gap-2">` + buildChips(tribeItems, true) + `</div>` +
+          `</div>` +
+
+          `<div class="drop-zone` + readyTargetCls + `" ` +
+            `ondragover="onStage2DragOver(event)" ` +
+            `ondragleave="onStage2DragLeave(event)" ` +
+            `ondrop="onStage2Drop(event, 'env')">` +
+            `<div class="flex items-center justify-between gap-2">` +
+              `<h3 class="text-xl font-extrabold m-0">⛰️ 地理環境（山與水）</h3>` +
+              `<button type="button" class="btn btn-secondary" onclick="placeSelectedInZone('env')">放入這區</button>` +
+            `</div>` +
+            `<div class="flex flex-wrap gap-2">` + buildChips(envItems, true) + `</div>` +
+          `</div>` +
+        `</div>` +
+
+        `<div class="flex flex-wrap items-center justify-between gap-3">` +
+          `<button type="button" class="btn btn-surface" onclick="resetStage2Board()">全部移回重排</button>` +
+          `<button type="button" class="btn btn-primary" ` + (unplacedItems.length > 0 ? `disabled ` : ``) + `onclick="checkStage2()">` +
+            `<i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>` +
+            `檢查分類結果` +
+          `</button>` +
+        `</div>` +
+
+        renderFeedbackBox(uiState.stage2Feedback) +
+
+        (isCleared ? `<div class="flex justify-end"><button type="button" class="btn btn-positive" onclick="switchStage(3)">領取「部落嚮導」徽章，前往關卡 3 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i></button></div>` : ``) +
+
+        renderHintControls(
+          `想一想第 5 課「Namaka Tavalung kaku」和第 6 課「U lutuk atu sauwac」，哪些是「人住的地方」，哪些是「大自然風景」？`,
+          `Tavalung（太巴塱）、Pokpok（薄薄）、Navakuwan（花蓮）屬於部落或地名；lutuk（山）、sauwac（溪流）、tarawadaw（河川）屬於地理環境。`
+        ) +
+      `</div>`;
+    }
+
+    function selectStage2Card(itemId) {
+      playPopSfx();
+      if (appState.stage2Placed[itemId]) {
+        /* If already placed, clicking it moves it back to tray */
+        delete appState.stage2Placed[itemId];
+        uiState.stage2SelectedId = null;
+        uiState.stage2Feedback = null;
+        persistState();
+        renderActiveStage();
+        return;
+      }
+      uiState.stage2SelectedId = (uiState.stage2SelectedId === itemId) ? null : itemId;
+      renderActiveStage();
+    }
+
+    function placeSelectedInZone(zoneName) {
+      if (!uiState.stage2SelectedId) {
+        uiState.stage2Feedback = { ok: false, msg: `請先點選一張上方的白色字卡，再點擊「放入這區」喔！` };
+        renderActiveStage();
+        return;
+      }
+      appState.stage2Placed[uiState.stage2SelectedId] = zoneName;
+      uiState.stage2SelectedId = null;
+      uiState.stage2Feedback = null;
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    function onStage2DragStart(ev, itemId) {
+      if (ev && ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, itemId);
+      }
+      uiState.stage2SelectedId = itemId;
+    }
+
+    function onStage2DragOver(ev) {
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.add(`is-drag-over`);
+    }
+
+    function onStage2DragLeave(ev) {
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`is-drag-over`);
+    }
+
+    function onStage2Drop(ev, zoneName) {
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`is-drag-over`);
+      var itemId = uiState.stage2SelectedId;
+      if (ev.dataTransfer) {
+        var dtId = ev.dataTransfer.getData(`text/plain`);
+        if (dtId) itemId = dtId;
+      }
+      if (!itemId) return;
+      appState.stage2Placed[itemId] = zoneName;
+      uiState.stage2SelectedId = null;
+      uiState.stage2Feedback = null;
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    function resetStage2Board() {
+      appState.stage2Placed = {};
+      uiState.stage2SelectedId = null;
+      uiState.stage2Feedback = null;
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    function checkStage2() {
+      var wrongList = [];
+      for (var i = 0; i < STAGE2_ITEMS.length; i++) {
+        var it = STAGE2_ITEMS[i];
+        if (appState.stage2Placed[it.id] !== it.category) {
+          wrongList.push(it.amis + `（` + it.zh + `）`);
+        }
+      }
+      if (wrongList.length === 0) {
+        uiState.stage2Feedback = {
+          ok: true,
+          msg: `太棒了！全部 6 張字卡分類完全正確，獲得「部落嚮導」徽章！`
+        };
+        completeStage(2);
+      } else {
+        uiState.stage2Feedback = {
+          ok: false,
+          msg: `還有 ` + wrongList.length + ` 個詞彙放錯區喔（例如：` + wrongList.join(`、`) + `）。點擊已放入的字卡即可移回重新分類！`
+        };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    /* ========================================================================
+       9. STAGE 3: PROCEDURAL ASSEMBLY (Sentence Blocks + Numerals 5-10)
+       ======================================================================== */
+    function renderStage3(container) {
+      var meta = STAGES_META[2];
+      var step = appState.stage3Step || 1;
+      var step1Cleared = uiState.stage3SentenceFeedback && uiState.stage3SentenceFeedback.ok;
+      var step2Cleared = appState.clearedStages.indexOf(3) !== -1 && uiState.stage3NumFeedback && uiState.stage3NumFeedback.ok;
+
+      var stepTabs = `<div class="flex flex-wrap gap-2">` +
+        `<button type="button" class="btn ` + (step === 1 ? `btn-primary` : `btn-surface`) + `" onclick="setStage3Step(1)">任務 3-1：太陽句型積木</button>` +
+        `<button type="button" class="btn ` + (step === 2 ? `btn-primary` : `btn-surface`) + `" onclick="setStage3Step(2)">任務 3-2：數詞 5–10 階梯</button>` +
+      `</div>`;
+
+      if (step === 1) {
+        var bankHtml = ``;
+        for (var i = 0; i < uiState.stage3SentenceBank.length; i++) {
+          var w = uiState.stage3SentenceBank[i];
+          bankHtml += `<button type="button" class="word-chip" onclick="pickStage3Word('` + w + `')">` + w + `</button>`;
+        }
+        if (uiState.stage3SentenceBank.length === 0) {
+          bankHtml = `<span class="text-sm" style="color: var(--on-surface-variant);">積木已全部放上組裝區</span>`;
+        }
+
+        var builtHtml = ``;
+        for (var j = 0; j < uiState.stage3SentenceBuilt.length; j++) {
+          var bw = uiState.stage3SentenceBuilt[j];
+          builtHtml += `<button type="button" class="word-chip is-placed" onclick="removeStage3Word(` + j + `)">` +
+            `<span class="text-xs font-bold opacity-70">` + (j + 1) + `.</span> ` + bw +
+          `</button>`;
+        }
+        if (uiState.stage3SentenceBuilt.length === 0) {
+          builtHtml = `<span class="text-base" style="color: var(--on-surface-variant);">請依序點擊上方詞彙積木，拼出「太陽出來了。」</span>`;
+        }
+
+        container.innerHTML = `<div class="flex flex-col gap-5">` +
+          `<div class="flex flex-wrap items-center justify-between gap-2">` +
+            `<div class="flex flex-wrap items-center gap-2">` +
+              `<span class="pill-badge">關卡 3 · 操作程序關</span>` +
+              `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+            `</div>` +
+            stepTabs +
+          `</div>` +
+
+          `<h2 class="section-heading">任務 3-1：重組句型「太陽出來了。」</h2>` +
+          `<div class="flex flex-wrap items-center gap-3">` +
+            `<button type="button" class="btn btn-surface" onclick="playAmisText('Masadaktu ku cidal', this)">` +
+              `<i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i> 聆聽示範句發音` +
+            `</button>` +
+          `</div>` +
+
+          `<div class="flex flex-col gap-2">` +
+            `<span class="kicker-label">待選積木（點擊放入下方）</span>` +
+            `<div class="p-4 rounded-2xl flex flex-wrap gap-3" style="background-color: var(--surface-container);">` + bankHtml + `</div>` +
+          `</div>` +
+
+          `<div class="flex flex-col gap-2">` +
+            `<span class="kicker-label">語句組裝軌道（點擊積木可退回）</span>` +
+            `<div class="drop-zone flex-row flex-wrap items-center" style="min-height: 96px;">` + builtHtml + `</div>` +
+          `</div>` +
+
+          `<div class="flex flex-wrap items-center justify-between gap-3">` +
+            `<button type="button" class="btn btn-surface" onclick="resetStage3Sentence()">重新擺放</button>` +
+            `<button type="button" class="btn btn-primary" ` + (uiState.stage3SentenceBuilt.length < 3 ? `disabled ` : ``) + `onclick="checkStage3A()">檢查句型順序</button>` +
+          `</div>` +
+
+          renderFeedbackBox(uiState.stage3SentenceFeedback) +
+
+          (step1Cleared ? `<div class="flex justify-end"><button type="button" class="btn btn-positive" onclick="setStage3Step(2)">繼續任務 3-2：數詞 5–10 排序 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i></button></div>` : ``) +
+
+          renderHintControls(
+            `南勢阿美語常把「動作或狀態」放在句子的最前面，再接「ku」，最後放主角「太陽」喔！`,
+            `「出來了」是 Masadaktu，接著放主格標記 ku，最後是太陽 cidal！`
+          ) +
+        `</div>`;
+      } else {
+        /* Step 2: Numerals 5 to 10 */
+        var nBankHtml = ``;
+        for (var k = 0; k < uiState.stage3NumBank.length; k++) {
+          var nid = uiState.stage3NumBank[k];
+          var nObj = STAGE3_NUM_TARGET.find(function(x) { return x.id === nid; });
+          nBankHtml += `<button type="button" class="word-chip" onclick="pickStage3Num('` + nid + `')">` +
+            nObj.amis + ` <span class="text-sm font-bold" style="color: var(--primary);">(` + nObj.num + `)</span>` +
+          `</button>`;
+        }
+        if (uiState.stage3NumBank.length === 0) {
+          nBankHtml = `<span class="text-sm" style="color: var(--on-surface-variant);">數詞積木已全部放上階梯</span>`;
+        }
+
+        var nBuiltHtml = ``;
+        for (var m = 0; m < uiState.stage3NumBuilt.length; m++) {
+          var bnid = uiState.stage3NumBuilt[m];
+          var bnObj = STAGE3_NUM_TARGET.find(function(x) { return x.id === bnid; });
+          nBuiltHtml += `<button type="button" class="word-chip is-placed" onclick="removeStage3Num(` + m + `)">` +
+            `<span class="text-xs font-bold opacity-75">第` + (m + 1) + `階：</span> ` + bnObj.amis + ` (` + bnObj.num + `)` +
+          `</button>`;
+        }
+        if (uiState.stage3NumBuilt.length === 0) {
+          nBuiltHtml = `<span class="text-base" style="color: var(--on-surface-variant);">請由小到大（5 → 10）依序排上部落石階！</span>`;
+        }
+
+        container.innerHTML = `<div class="flex flex-col gap-5">` +
+          `<div class="flex flex-wrap items-center justify-between gap-2">` +
+            `<div class="flex flex-wrap items-center gap-2">` +
+              `<span class="pill-badge">關卡 3 · 操作程序關</span>` +
+              `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+            `</div>` +
+            stepTabs +
+          `</div>` +
+
+          `<h2 class="section-heading">任務 3-2：把阿美語數詞從 5（lalima）排到 10（muketep）</h2>` +
+
+          `<div class="flex flex-col gap-2">` +
+            `<span class="kicker-label">打亂的數詞卡（點擊並聆聽發音）</span>` +
+            `<div class="p-4 rounded-2xl flex flex-wrap gap-3" style="background-color: var(--surface-container);">` + nBankHtml + `</div>` +
+          `</div>` +
+
+          `<div class="flex flex-col gap-2">` +
+            `<span class="kicker-label">5 → 10 勇士階梯（點擊積木可退回）</span>` +
+            `<div class="drop-zone flex-row flex-wrap items-center" style="min-height: 110px;">` + nBuiltHtml + `</div>` +
+          `</div>` +
+
+          `<div class="flex flex-wrap items-center justify-between gap-3">` +
+            `<button type="button" class="btn btn-surface" onclick="resetStage3Num()">全部退回重排</button>` +
+            `<button type="button" class="btn btn-primary" ` + (uiState.stage3NumBuilt.length < 6 ? `disabled ` : ``) + `onclick="checkStage3B()">檢查數詞階梯</button>` +
+          `</div>` +
+
+          renderFeedbackBox(uiState.stage3NumFeedback) +
+
+          (step2Cleared ? `<div class="flex justify-end"><button type="button" class="btn btn-positive" onclick="switchStage(4)">領取「自然觀察家」徽章，前往關卡 4 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i></button></div>` : ``) +
+
+          renderHintControls(
+            `先找數字最小的 5（lalima）放在第 1 階，再依序數到十歲（muketeptu）的 10（muketep）！`,
+            `正確順序是：lalima (5) → enem (6) → pitu (7) → valu (8) → siwa (9) → muketep (10)。`
+          ) +
+        `</div>`;
+      }
+    }
+
+    function setStage3Step(s) {
+      appState.stage3Step = s;
+      uiState.hintLevel = 0;
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    function pickStage3Word(w) {
+      var idx = uiState.stage3SentenceBank.indexOf(w);
+      if (idx === -1) return;
+      uiState.stage3SentenceBank.splice(idx, 1);
+      uiState.stage3SentenceBuilt.push(w);
+      uiState.stage3SentenceFeedback = null;
+      playAmisText(w);
+      renderActiveStage();
+    }
+
+    function removeStage3Word(idx) {
+      var w = uiState.stage3SentenceBuilt.splice(idx, 1)[0];
+      if (w) uiState.stage3SentenceBank.push(w);
+      uiState.stage3SentenceFeedback = null;
+      playPopSfx();
+      renderActiveStage();
+    }
+
+    function resetStage3Sentence() {
+      uiState.stage3SentenceBank = [`cidal`, `Masadaktu`, `ku`];
+      uiState.stage3SentenceBuilt = [];
+      uiState.stage3SentenceFeedback = null;
+      playPopSfx();
+      renderActiveStage();
+    }
+
+    function checkStage3A() {
+      var ok = uiState.stage3SentenceBuilt.join(` `) === STAGE3_SENTENCE_TARGET.join(` `);
+      if (ok) {
+        uiState.stage3SentenceFeedback = {
+          ok: true,
+          msg: `「Masadaktu ku cidal.（太陽出來了。）」拼組完全正確！現在可以繼續任務 3-2 囉！`
+        };
+        playSuccessSfx();
+        playAmisText(`Masadaktu ku cidal`);
+      } else {
+        uiState.stage3SentenceFeedback = {
+          ok: false,
+          msg: `語序還差一點點喔！記得阿美語先說動作「Masadaktu（出來了）」，再說「ku cidal」。點擊上方積木可退回重排。`
+        };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    function pickStage3Num(nid) {
+      var idx = uiState.stage3NumBank.indexOf(nid);
+      if (idx === -1) return;
+      uiState.stage3NumBank.splice(idx, 1);
+      uiState.stage3NumBuilt.push(nid);
+      uiState.stage3NumFeedback = null;
+      playAmisText(nid);
+      renderActiveStage();
+    }
+
+    function removeStage3Num(idx) {
+      var nid = uiState.stage3NumBuilt.splice(idx, 1)[0];
+      if (nid) uiState.stage3NumBank.push(nid);
+      uiState.stage3NumFeedback = null;
+      playPopSfx();
+      renderActiveStage();
+    }
+
+    function resetStage3Num() {
+      uiState.stage3NumBank = [`pitu`, `muketep`, `lalima`, `siwa`, `enem`, `valu`];
+      uiState.stage3NumBuilt = [];
+      uiState.stage3NumFeedback = null;
+      playPopSfx();
+      renderActiveStage();
+    }
+
+    function checkStage3B() {
+      var expected = [`lalima`, `enem`, `pitu`, `valu`, `siwa`, `muketep`];
+      var ok = uiState.stage3NumBuilt.join(`,`) === expected.join(`,`);
+      if (ok) {
+        uiState.stage3NumFeedback = {
+          ok: true,
+          msg: `太厲害了！從 5（lalima）到 10（muketep）全部排對，獲得「自然觀察家」徽章！`
+        };
+        completeStage(3);
+      } else {
+        uiState.stage3NumFeedback = {
+          ok: false,
+          msg: `數詞順序還沒有完全由小到大喔！請檢查 5 到 10 的對應數字，點擊積木即可退回調整。`
+        };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    /* ========================================================================
+       10. STAGE 4: SITUATIONAL DIALOGUE JUDGMENT
+       ======================================================================== */
+    function renderStage4(container) {
+      var meta = STAGES_META[3];
+      var isFinished = appState.stage4Idx >= STAGE4_SCENARIOS.length;
+
+      if (isFinished) {
+        container.innerHTML = `<div class="flex flex-col gap-6 items-start">` +
+          `<span class="pill-badge">` + meta.sourceRef + ` · 關卡 4 完成</span>` +
+          `<h2 class="section-heading">🎉 恭喜獲得「` + meta.badge + `」徽章！</h2>` +
+          `<p class="m-0 text-lg">你們已經能自信回答「Icuwa ku luma' nu misu?（你的家在哪裡？）」並運用「Namaka Tavalung kaku.（我來自太巴塱）」與部落朋友聊天！</p>` +
+          `<div class="flex flex-wrap gap-3">` +
+            `<button type="button" class="btn btn-primary" onclick="switchStage(5)">前往最終關卡 5：互動繪本大導覽 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i></button>` +
+            `<button type="button" class="btn btn-surface" onclick="restartStage4()">再練習一次對話</button>` +
+          `</div>` +
+        `</div>`;
+        return;
+      }
+
+      var sc = STAGE4_SCENARIOS[appState.stage4Idx];
+      var isSolved = uiState.stage4Feedback && uiState.stage4Feedback.ok;
+
+      var optsHtml = ``;
+      for (var i = 0; i < sc.options.length; i++) {
+        var opt = sc.options[i];
+        var isWrong = uiState.stage4WrongIds.indexOf(opt.id) !== -1;
+        var isRight = isSolved && opt.id === sc.correctId;
+        var cls = `choice-card items-start text-left` + (isRight ? ` is-correct` : (isWrong ? ` is-wrong` : ``));
+
+        optsHtml += `<button type="button" class="` + cls + `" style="min-height: 96px;" ` +
+          (isSolved ? `disabled ` : ``) +
+          `onclick="handleStage4Pick('` + opt.id + `')">` +
+          `<span class="text-xl font-extrabold">` + opt.amis + `</span>` +
+          `<span class="text-base" style="color: var(--on-surface-variant);">（` + opt.zh + `）</span>` +
+        `</button>`;
+      }
+
+      container.innerHTML = `<div class="flex flex-col gap-5">` +
+        `<div class="flex flex-wrap items-center justify-between gap-2">` +
+          `<div class="flex flex-wrap items-center gap-2">` +
+            `<span class="pill-badge">關卡 4 · 判讀應用關</span>` +
+            `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+          `</div>` +
+          `<span class="font-bold text-base">對話情境 ` + (appState.stage4Idx + 1) + ` / ` + STAGE4_SCENARIOS.length + `</span>` +
+        `</div>` +
+
+        `<div class="p-5 rounded-3xl flex flex-col gap-3" style="background-color: var(--secondary-container);">` +
+          `<div class="flex flex-wrap items-center justify-between gap-2">` +
+            `<span class="pill-tag-grape" style="background-color: var(--surface-container-low);">` + sc.speaker + ` 問你：</span>` +
+            `<button type="button" class="btn btn-secondary" onclick="playAmisText('` + sc.questionAmis.replace(/'/g, ` `) + `', this)">` +
+              `<i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i> 聽對方提問` +
+            `</button>` +
+          `</div>` +
+          `<h2 class="section-heading">「` + sc.questionAmis + `」</h2>` +
+          `<p class="m-0 text-base font-bold" style="color: var(--on-surface-variant);">中文意思：` + sc.questionZh + `</p>` +
+        `</div>` +
+
+        `<div class="choice-grid-2">` + optsHtml + `</div>` +
+
+        renderFeedbackBox(uiState.stage4Feedback) +
+
+        (isSolved ? `<div class="flex justify-end"><button type="button" class="btn btn-positive" onclick="nextStage4Question()">` +
+          (appState.stage4Idx + 1 < STAGE4_SCENARIOS.length ? `下一個對話情境` : `領取「對話達人」徽章`) +
+          ` <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i></button></div>` : ``) +
+
+        renderHintControls(sc.hint1, sc.hint2) +
+      `</div>`;
+    }
+
+    function handleStage4Pick(optId) {
+      var sc = STAGE4_SCENARIOS[appState.stage4Idx];
+      var chosen = sc.options.find(function(o) { return o.id === optId; });
+      if (!chosen) return;
+      if (optId === sc.correctId) {
+        uiState.stage4Feedback = { ok: true, msg: chosen.feedback };
+        playSuccessSfx();
+        playAmisText(chosen.amis);
+      } else {
+        if (uiState.stage4WrongIds.indexOf(optId) === -1) {
+          uiState.stage4WrongIds.push(optId);
+        }
+        uiState.stage4Feedback = { ok: false, msg: chosen.feedback };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    function nextStage4Question() {
+      appState.stage4Idx += 1;
+      uiState.hintLevel = 0;
+      uiState.stage4Feedback = null;
+      uiState.stage4WrongIds = [];
+      if (appState.stage4Idx >= STAGE4_SCENARIOS.length) {
+        completeStage(4);
+      } else {
+        playPopSfx();
+        persistState();
+      }
+      renderActiveStage();
+    }
+
+    function restartStage4() {
+      appState.stage4Idx = 0;
+      uiState.hintLevel = 0;
+      uiState.stage4Feedback = null;
+      uiState.stage4WrongIds = [];
+      playPopSfx();
+      persistState();
+      renderActiveStage();
+    }
+
+    /* ========================================================================
+       11. STAGE 5: INTERACTIVE PICTURE BOOK TOUR (I umaumahan)
+       ======================================================================== */
+    function renderStage5(container) {
+      var meta = STAGES_META[4];
+      var solvedCount = appState.stage5Solved.length;
+      var allSolved = solvedCount >= STAGE5_HOTSPOTS.length;
+      var activeSpot = STAGE5_HOTSPOTS.find(function(s) { return s.id === uiState.stage5ActiveHotspot; }) || STAGE5_HOTSPOTS[0];
+      var activeIsSolved = appState.stage5Solved.indexOf(activeSpot.id) !== -1;
+
+      var pinsHtml = ``;
+      var tabHtml = ``;
+      for (var i = 0; i < STAGE5_HOTSPOTS.length; i++) {
+        var sp = STAGE5_HOTSPOTS[i];
+        var isSolved = appState.stage5Solved.indexOf(sp.id) !== -1;
+        var isAct = sp.id === activeSpot.id;
+        var pinCls = `hotspot-pin` + (isSolved ? ` is-solved` : (isAct ? ` is-active` : ``));
+        pinsHtml += `<button type="button" class="` + pinCls + `" ` +
+          `style="left: ` + sp.x + `%; top: ` + sp.y + `%;" ` +
+          `aria-label="標註點 ` + sp.num + ` ` + (isSolved ? sp.targetLabel : `尚未標註`) + `" ` +
+          `onclick="selectHotspot('` + sp.id + `')">` +
+          (isSolved ? sp.targetLabel + ` ✓` : sp.num + ` 點擊標註`) +
+        `</button>`;
+
+        tabHtml += `<button type="button" class="btn ` + (isAct ? `btn-secondary` : (isSolved ? `btn-positive` : `btn-surface`)) + `" ` +
+          `onclick="selectHotspot('` + sp.id + `')">` +
+          sp.num + ` ` + (isSolved ? sp.targetLabel + `（` + sp.zh + `）` : `未標註景物`) +
+        `</button>`;
+      }
+
+      var labelStickersHtml = ``;
+      var labelOrder = [`vuhecalay a kutem`, `rengus`, `cidal`, `umaumahan`, `varu`];
+      for (var j = 0; j < labelOrder.length; j++) {
+        var lbl = labelOrder[j];
+        var matchSpot = STAGE5_HOTSPOTS.find(function(s) { return s.targetLabel === lbl; });
+        var alreadyUsed = appState.stage5Solved.indexOf(matchSpot.id) !== -1;
+        labelStickersHtml += `<button type="button" class="word-chip` + (alreadyUsed ? ` is-placed` : ``) + `" ` +
+          (activeIsSolved || alreadyUsed ? `disabled ` : ``) +
+          `onclick="assignHotspotLabel('` + lbl + `')">` +
+          lbl +
+        `</button>`;
+      }
+
+      var completionBanner = ``;
+      if (allSolved) {
+        completionBanner = `<div class="p-6 rounded-3xl flex flex-col gap-4" style="background-color: var(--positive-container); color: var(--on-positive-container); border: 2px solid var(--positive);">` +
+          `<div class="flex flex-wrap items-center justify-between gap-3">` +
+            `<h3 class="section-heading" style="color: var(--on-positive-container);">🏆 恭喜！全部五關破關，榮獲「部落大勇士」稱號！</h3>` +
+            `<button type="button" class="btn btn-positive" onclick="narratePictureBook(this)">` +
+              `<i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i> 完整繪本導覽朗讀` +
+            `</button>` +
+          `</div>` +
+          `<p class="m-0 text-base font-bold">點擊繪本上的任何地標按鈕，還可以再聽一次該景物的阿美語完整介紹句子喔！</p>` +
+        `</div>`;
+      }
+
+      container.innerHTML = `<div class="flex flex-col gap-5">` +
+        `<div class="flex flex-wrap items-center justify-between gap-2">` +
+          `<div class="flex flex-wrap items-center gap-2">` +
+            `<span class="pill-badge">關卡 5 · 綜合任務關</span>` +
+            `<span class="pill-tag-grape">` + meta.sourceRef + `</span>` +
+          `</div>` +
+          `<span class="font-bold text-base">已標註 ` + solvedCount + ` / ` + STAGE5_HOTSPOTS.length + ` 個自然景物</span>` +
+        `</div>` +
+
+        `<h2 class="section-heading">I umaumahan 互動繪本大導覽：看圖標註 5 個自然景物</h2>` +
+        `<p class="m-0 text-base" style="color: var(--on-surface-variant);">先點選圖中的編號標記（①～⑤），再從下方選出正確的阿美語貼紙，完成部落田野繪本！</p>` +
+
+        /* Picture Book Illustration + Hotspot Pins */
+        `<div class="picturebook-wrapper">` +
+          getPictureBookSvg() +
+          pinsHtml +
+        `</div>` +
+
+        /* Accessible Hotspot Selector Strip */
+        `<div class="flex flex-wrap gap-2" aria-label="繪本景物快速切換">` + tabHtml + `</div>` +
+
+        completionBanner +
+
+        /* Active Hotspot Labeling Card */
+        `<div class="p-5 rounded-3xl flex flex-col gap-4" style="background-color: var(--surface-container);">` +
+          `<div class="flex flex-wrap items-center justify-between gap-2">` +
+            `<h3 class="text-xl font-extrabold m-0">目前選中：` + activeSpot.num + ` 號位置` + (activeIsSolved ? ` — ${activeSpot.targetLabel}（${activeSpot.zh}）` : `（請選擇對應的阿美語貼紙）`) + `</h3>` +
+            `<button type="button" class="btn btn-secondary" onclick="playAmisText('` + activeSpot.sentence + `', this)">` +
+              `<i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i> 聆聽繪本描述句` +
+            `</button>` +
+          `</div>` +
+          (activeIsSolved
+            ? `<div class="p-4 rounded-2xl" style="background-color: var(--surface-container-low);">` +
+                `<div class="text-xl font-extrabold" style="color: var(--primary);">` + activeSpot.sentence + `</div>` +
+                `<div class="text-base" style="color: var(--on-surface-variant);">中文解釋：` + activeSpot.sentenceZh + `</div>` +
+              `</div>`
+            : `<div class="flex flex-wrap gap-3">` + labelStickersHtml + `</div>`) +
+        `</div>` +
+
+        renderFeedbackBox(uiState.stage5Feedback) +
+
+        renderHintControls(activeSpot.hint1, activeSpot.hint2) +
+      `</div>`;
+    }
+
+    function selectHotspot(spotId) {
+      uiState.stage5ActiveHotspot = spotId;
+      uiState.hintLevel = 0;
+      uiState.stage5Feedback = null;
+      var sp = STAGE5_HOTSPOTS.find(function(s) { return s.id === spotId; });
+      if (sp && appState.stage5Solved.indexOf(spotId) !== -1) {
+        playAmisText(sp.sentence);
+      } else {
+        playPopSfx();
+      }
+      renderActiveStage();
+    }
+
+    function assignHotspotLabel(chosenLabel) {
+      var sp = STAGE5_HOTSPOTS.find(function(s) { return s.id === uiState.stage5ActiveHotspot; });
+      if (!sp) return;
+
+      if (chosenLabel === sp.targetLabel) {
+        if (appState.stage5Solved.indexOf(sp.id) === -1) {
+          appState.stage5Solved.push(sp.id);
+        }
+        uiState.stage5Feedback = {
+          ok: true,
+          msg: `標註成功！「` + sp.targetLabel + `」就是「` + sp.zh + `」——「` + sp.sentence + `（` + sp.sentenceZh + `）」`
+        };
+        playAmisText(sp.sentence);
+        if (appState.stage5Solved.length >= STAGE5_HOTSPOTS.length) {
+          completeStage(5);
+        } else {
+          playSuccessSfx();
+          persistState();
+          /* Automatically advance highlight to next unsolved spot */
+          var nextUnsolved = STAGE5_HOTSPOTS.find(function(s) { return appState.stage5Solved.indexOf(s.id) === -1; });
+          if (nextUnsolved) uiState.stage5ActiveHotspot = nextUnsolved.id;
+        }
+      } else {
+        uiState.stage5Feedback = {
+          ok: false,
+          msg: `「` + chosenLabel + `」不是 ` + sp.num + ` 號景物喔！可以點點看「提示 1」或「聆聽繪本描述句」找線索。`
+        };
+        playErrorSfx();
+      }
+      renderActiveStage();
+    }
+
+    function narratePictureBook(btn) {
+      var fullText = STAGE5_HOTSPOTS.map(function(s) { return s.sentence; }).join(` `);
+      playAmisText(fullText, btn);
+    }
+
+    /* ========================================================================
+       12. LEXICON MODAL (45 Words) & RESET CONFIRMATION MODAL
+       ======================================================================== */
+    var lastFocusedElement = null;
+
+    function openLexiconModal() {
+      lastFocusedElement = document.activeElement;
+      var modal = document.getElementById(`lexicon-modal`);
+      if (!modal) return;
+      modal.classList.remove(`is-hidden`);
+      renderLexiconTabs();
+      renderLexiconGrid();
+      playPopSfx();
+      var searchInput = document.getElementById(`lexicon-search`);
+      if (searchInput) searchInput.focus();
+    }
+
+    function closeLexiconModal() {
+      var modal = document.getElementById(`lexicon-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      if (lastFocusedElement && typeof lastFocusedElement.focus === `function`) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function setLexiconCat(catId) {
+      uiState.lexiconCat = catId;
+      playPopSfx();
+      renderLexiconTabs();
+      renderLexiconGrid();
+    }
+
+    function renderLexiconTabs() {
+      var tabsEl = document.getElementById(`lexicon-category-tabs`);
+      if (!tabsEl) return;
+      var cats = [
+        { id: 0, label: `全部（45）` },
+        { id: 1, label: `1. 家人與早餐（9）` },
+        { id: 2, label: `2. 部落與地理（9）` },
+        { id: 3, label: `3. 數詞與天象（9）` },
+        { id: 4, label: `4. 對話與稱謂（9）` },
+        { id: 5, label: `5. 自然與田野（9）` }
+      ];
+      var html = ``;
+      for (var i = 0; i < cats.length; i++) {
+        var c = cats[i];
+        var isSel = uiState.lexiconCat === c.id;
+        html += `<button type="button" role="tab" aria-selected="` + (isSel ? `true` : `false`) + `" ` +
+          `class="btn ` + (isSel ? `btn-primary` : `btn-surface`) + `" ` +
+          `onclick="setLexiconCat(` + c.id + `)">` + c.label + `</button>`;
+      }
+      tabsEl.innerHTML = html;
+    }
+
+    function renderLexiconGrid() {
+      var grid = document.getElementById(`lexicon-grid`);
+      var countEl = document.getElementById(`lexicon-count`);
+      var searchInput = document.getElementById(`lexicon-search`);
+      if (!grid) return;
+
+      var query = searchInput ? String(searchInput.value || ``).trim().toLowerCase() : ``;
+      var filtered = LEXICON_WORDS.filter(function(w) {
+        if (uiState.lexiconCat !== 0 && w.cat !== uiState.lexiconCat) return false;
+        if (!query) return true;
+        return w.amis.toLowerCase().indexOf(query) !== -1 ||
+               w.zh.toLowerCase().indexOf(query) !== -1 ||
+               w.syllables.toLowerCase().indexOf(query) !== -1;
+      });
+
+      if (countEl) countEl.textContent = `顯示 ` + filtered.length + ` / 45 筆單字`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="p-6 rounded-2xl text-center col-span-full" style="background-color: var(--surface-container);">` +
+          `<p class="m-0 font-bold">找不到符合「` + query + `」的單字，請清除搜尋文字或切換其他分類。</p>` +
+        `</div>`;
+        return;
+      }
+
+      var html = ``;
+      for (var i = 0; i < filtered.length; i++) {
+        var w = filtered[i];
+        html += `<article class="sticker-card flex flex-col gap-2" style="padding: var(--space-md);">` +
+          `<div class="flex items-start justify-between gap-2">` +
+            `<div>` +
+              `<div class="text-xl font-black" style="color: var(--primary);">` + w.amis + `</div>` +
+              `<div class="text-xs font-bold" style="color: var(--on-surface-variant);">音節：` + w.syllables + `</div>` +
+            `</div>` +
+            `<button type="button" class="btn btn-secondary" style="padding: 6px 12px;" aria-label="聆聽 ` + w.amis + ` 發音" onclick="playWordById('` + w.id + `', this)">` +
+              `<i data-lucide="volume-2" class="w-4 h-4" aria-hidden="true"></i> 聽發音` +
+            `</button>` +
+          `</div>` +
+          `<div class="text-lg font-extrabold">` + w.zh + `</div>` +
+          `<div class="text-sm p-2 rounded-xl mt-auto" style="background-color: var(--surface-container);">` +
+            `<div class="font-bold">` + w.example + `</div>` +
+            `<div style="color: var(--on-surface-variant);">` + w.exampleZh + `</div>` +
+          `</div>` +
+        `</article>`;
+      }
+      grid.innerHTML = html;
+      refreshLucideIcons();
+    }
+
+    function openResetModal() {
+      lastFocusedElement = document.activeElement;
+      var modal = document.getElementById(`reset-modal`);
+      if (modal) modal.classList.remove(`is-hidden`);
+      playPopSfx();
+      var cancelBtn = document.getElementById(`btn-cancel-reset`);
+      if (cancelBtn) cancelBtn.focus();
+    }
+
+    function closeResetModal() {
+      var modal = document.getElementById(`reset-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      if (lastFocusedElement && typeof lastFocusedElement.focus === `function`) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    async function confirmResetProgress() {
+      appState = cloneProgress(DEFAULT_PROGRESS);
+      uiState.hintLevel = 0;
+      uiState.stage1Feedback = null;
+      uiState.stage1WrongIds = [];
+      uiState.stage2SelectedId = null;
+      uiState.stage2Feedback = null;
+      uiState.stage3SentenceBank = [`cidal`, `Masadaktu`, `ku`];
+      uiState.stage3SentenceBuilt = [];
+      uiState.stage3SentenceFeedback = null;
+      uiState.stage3NumBank = [`pitu`, `muketep`, `lalima`, `siwa`, `enem`, `valu`];
+      uiState.stage3NumBuilt = [];
+      uiState.stage3NumFeedback = null;
+      uiState.stage4Feedback = null;
+      uiState.stage4WrongIds = [];
+      uiState.stage5ActiveHotspot = `cidal`;
+      uiState.stage5Feedback = null;
+
+      await persistState();
+      closeResetModal();
+      renderAll();
+      announceSR(`已重置所有探險進度，回到第 1 關。`);
+    }
+
+    /* ========================================================================
+       13. MASTER RENDER & INITIALIZATION
+       ======================================================================== */
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderActiveStage() {
+      var container = document.getElementById(`stage-workspace`);
+      if (!container) return;
+      var st = appState.activeStage;
+      if (st === 1) renderStage1(container);
+      else if (st === 2) renderStage2(container);
+      else if (st === 3) renderStage3(container);
+      else if (st === 4) renderStage4(container);
+      else renderStage5(container);
+      refreshLucideIcons();
+    }
+
+    function renderAll() {
+      renderTopStatus();
+      renderStageMap();
+      renderActiveStage();
+      refreshLucideIcons();
+    }
+
+    document.addEventListener(`keydown`, function(ev) {
+      if (ev.key === `Escape`) {
+        var lexModal = document.getElementById(`lexicon-modal`);
+        var rstModal = document.getElementById(`reset-modal`);
+        if (lexModal && !lexModal.classList.contains(`is-hidden`)) closeLexiconModal();
+        if (rstModal && !rstModal.classList.contains(`is-hidden`)) closeResetModal();
+      }
+    });
+
+    (async function initApp() {
+      await loadSavedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
